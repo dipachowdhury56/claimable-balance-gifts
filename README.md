@@ -1,31 +1,29 @@
-# 07. Claimable Balance Gifts
+# Claimable Balance Gifts
 
-> **Status:** Incomplete / Starter Project (Intentional TODOs for developers to complete)  
-> **Network:** Stellar Testnet (`https://horizon-testnet.stellar.org`)  
-> **Faucet:** `https://friendbot.stellar.org?addr=<PUBLIC_KEY>`
+A REST API and web interface for creating, inspecting, and claiming **time-locked XLM gifts** on **Stellar Testnet** using native Stellar Claimable Balances.
 
-## Overview
-REST API for creating and claiming time-locked XLM gift links using Stellar Claimable Balances.
+## Features
+- Lists pending claimable balances for any Stellar public key
+- Creates time-locked claimable balances using `Operation.createClaimableBalance` with a `notBefore` recipient predicate and sender fallback
+- Claims pending balances using `Operation.claimClaimableBalance`
+- Basic web UI for viewing pending claimable balances
 
 ## Project Structure
-- `server.js`
-- `package.json`
+- `server.js` — Express API for listing, creating, and claiming claimable balances
+- `public/index.html` — Pending gifts viewer UI
+- `package.json` — Project dependencies and scripts
 
 ## Setup & Run
 ```bash
 npm install
 npm start
 ```
+Open `http://localhost:3107` in your browser.
 
-## Incomplete Parts / Known Issues (Developer Tasks)
-Please inspect the codebase and resolve the following items to complete this project:
+## API Endpoints
+- `GET /api/claimable/:publicKey` — List pending claimable balances for an account
+- `POST /api/gift/create` — Body: `{ "senderSecret": "S...", "recipientPublicKey": "G...", "amountXLM": 10, "unlockAfterSeconds": 60 }`
+- `POST /api/gift/claim` — Body: `{ "recipientSecret": "S...", "balanceId": "..." }`
 
-1. **Implement `POST /api/gift/create`** — `server.js`
-   - Use `Operation.createClaimableBalance` with a time-locked `Claimant` predicate for the recipient and a clawback predicate for the sender.
-2. **Implement `POST /api/gift/claim`** — `server.js`
-   - Submit `Operation.claimClaimableBalance({ balanceId })` signed by the recipient.
-3. **Add minimal HTML frontend** — `public/index.html`
-   - Create a simple page to view pending claimable balances and trigger create/claim.
-
-## Optional Stretch Goals
-- Add shareable gift link URL encoding the balanceId
+## Network
+- **Horizon:** `https://horizon-testnet.stellar.org`

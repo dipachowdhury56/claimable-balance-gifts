@@ -1,6 +1,6 @@
 {
   "name": "claimable-balance-gifts",
-  "version": "0.1.0-incomplete",
+  "version": "1.0.0",
   "description": "Time-locked XLM gift claimable balances on Stellar Testnet",
   "main": "server.js",
   "scripts": {
